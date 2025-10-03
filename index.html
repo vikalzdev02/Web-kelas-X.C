@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CLASS X.C</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background-image: url("https://h.top4top.io/p_35625q5t80.jpg");
+            background-size: cover;
+            border-radius: 10px;
+            padding: 90px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            animation: fadeInDown 1s ease;
+        }
+
+        .hero {
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.5em;
+
+            margin-bottom: 10px;
+            font-family: 'Segoe UI', cursive;
+            color: white;
+            text-shadow: 0px 1px 6px black;
+            text-decoration: underline wavy #ff6347;
+            text-decoration-thickness: 4px;
+            text-underline-offset: -6px;
+        }
+
+        .hero p {
+            font-size: 1.2em;
+            color: #666;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            text-align: center;
+            margin: 20px 0;
+            flex-wrap: wrap;
+            animation: fadeIn 1.5s ease;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 30px 40px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            font-size: 0.7em;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .stat-card h3 {
+            font-size: 2.5em;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+
+        .stat-card p {
+            color: #666;
+            font-size: 1.4em;
+        }
+
+        section {
+            background: white;
+            margin: 60px auto;
+            padding: 50px 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            animation: fadeInUp 1s ease;
+
+        }
+
+        section h2 {
+            text-align: center;
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 40px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        section h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: #764ba2;
+            border-radius: 2px;
+        }
+
+
+        #semuaAnggota {
+            display: "";
+        }
+        button {
+            border: 0.2em solid black;
+            background-color: black;
+            border-radius: 0.5em;
+            padding: 10px;
+            font-size: 1.2em;
+            color: white;
+        }
+        input {
+            display: flex;
+            padding: 10px;
+            border: none;
+            width: 100%;
+            color: #667eea;
+            outline: none;
+            font-size: 1.0em;
+            border-bottom: 2px solid black;
+            text-shadow: 0px 0px 1px black;
+        }
+        #downAnggotaSection {
+            background-color: red;
+            padding: 20px;
+            width: 100vw;
+            height: 100px;
+
+        }
+        #ttls {
+            background: linear-gradient(135deg, red 0%, blue 100%);
+
+        }
+        #txttl {
+            color: white;
+            text-shadow: 0px 0px 1px black;
+        }
+        #swlk {
+            background-color: cyan;
+        }
+        #swcw {
+            background-color: pink;
+        }
+        .students-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .student-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 25px;
+            border-radius: 15px;
+            color: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            animation: fadeIn 2s ease;
+
+        }
+
+        .student-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+
+        .student-card h3 {
+            font-size: 1.3em;
+            margin-bottom: 10px;
+        }
+
+        .student-card p {
+            margin: 5px 0;
+            opacity: 0.9;
+        }
+
+        .student-card .position {
+            background: rgba(255,255,255,0.2);
+            padding: 5px 10px;
+            border-radius: 5px;
+            display: inline-block;
+            margin-top: 10px;
+            font-size: 0.9em;
+        }
+
+        .structure-list {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .structure-item {
+            background: #f8f9fa;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+            transition: all 0.3s ease;
+        }
+
+        .structure-item:hover {
+            background: #e9ecef;
+            transform: translateX(10px);
+        }
+
+        .structure-item h4 {
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+
+        .album-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .album-item {
+            background: #f8f9fa;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .album-item:hover {
+            transform: scale(1.05);
+        }
+
+        .album-img {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3em;
+        }
+        #a2 {
+            width: 100%;
+            height: 100px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3em;
+        }
+        .album-content {
+            padding: 20px;
+        }
+
+        .album-content h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .album-content p {
+            color: #666;
+            font-size: 0.95em;
+        }
+
+        .testimonials {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .testimonial {
+            background: #f8f9fa;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 15px;
+            border-left: 4px solid #764ba2;
+            animation: fadeIn 2.5s ease;
+        }
+
+        .testimonial p {
+            font-style: italic;
+            color: #555;
+            margin-bottom: 10px;
+        }
+
+        .testimonial .author {
+            text-align: right;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        footer {
+            background: rgba(255,255,255,0.95);
+            padding: 40px 0;
+            margin-top: 50px;
+            animation: fadeInUp 1.5s ease;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .footer-section h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .footer-section p {
+            color: #666;
+            margin: 8px 0;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            color: #666;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2em;
+            }
+
+            .stats {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .students-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .album-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container hero">
+            <h1>Welcome to Class X.C</h1>
+
+        </div>
+    </header>
+
+    <div class="container">
+
+
+        <section id="members">
+            <h2>Anggota Kelas</h2>
+
+            <div class="stats">
+                <div class="stat-card" id="ttls">
+                    <h3 id="txttl">35</h3>
+                    <p id="txttl">
+                        Total Siswa
+                    </p>
+                </div>
+                <div class="stat-card" id="ttls">
+                    <h3 id="txttl">14</h3>
+                    <p id="txttl">
+                        Siswa Laki-laki
+                    </p>
+                </div>
+                <div class="stat-card"id="ttls">
+                    <h3 id="txttl">21</h3>
+                    <p id="txttl">
+                        Siswi Perempuan
+                    </p>
+                </div>
+                <button id="lihatSemuaAnggota" onclick="showList()">Tampilkan Anggota</button>
+            </div>
+            <div class="students-grid" id="semuaAnggota">
+                <input type="search" name="caristudent" id="caristudent" value="" placeholder="Cari Anggota..." />
+            <div class="student-card items">
+                <h3 class="items">Alya Maghfiroh Sisilia</h3>
+                <p>
+                    
+                </p>
+                <span class="position">PJ SBK</span>
+            </div>
+
+            <div class="student-card items">
+                <h3 class="items">Alzaidan Rasya Dafa</h3>
+                <p>
+                    
+                </p>
+                <span class="position">NPC</span>
+            </div>
+
+            <div class="student-card items">
+                <h3 class="items">Armischa Zeera  Persulessy</h3>
+                <p>
+                    
+                </p>
+                <span class="position">NPC</span>
+            </div>
+            <div class="student-card items">
+                <h3 class="items">Ashoqi Shawal</h3>
+                <p>
+                    
+                </p>
+                <span class="position">PJ Biologi</span>
+            </div>
+            <div class="student-card items">
+                <h3 class="items">Cahaya Almira</h3>
+                <p>
+                    
+                </p>
+                <span class="position">NPC</span>
+            </div>
+            <div class="student-card items">
+                <h3 class="items">Chinta Dwi Ananda</h3>
+                <p>
+                    
+                </p>
+                <span class="position">PJ HP 2</span>
+            </div>
+            <div class="student-card items">
+                <h3 class="items">Chrifanni Hukubun</h3>
+                <p>
+                    
+                </p>
+                <span class="position">Bendahara 2</span>
+            </div>
+            <div class="student-card items">
+                <h3 class="items">Citra Septriani</h3>
+                <p>
+                    
+                </p>
+                <span class="position">PJ Kimia</span>
+            </div>
+            <div class="student-card items">
+                <h3 class="items">Danendra Syafif Hendia</h3>
+                <p>
+                    
+                </p>
+                <span class="position">Ketua Kelas</span>
+            </div>
+            <div class="student-card items">
+                <h3 class="items">Esther Abigail Frederika Tampubolon</h3>
+                <p>
+                    
+                </p>
+                <span class="position">PJ Agama Kristen</span>
+            </div>
+            <div class="student-card items">
+                <h3 class="items">Falah Dzarizqi Shidqi</h3>
+                <p>
+                    
+                </p>
+                <span class="position">Wakil Ketua Kelas 1</span>
+            </div>
+            <div class="student-card items">
+                <h3 class="items">Febrian Hermansyah</h3>
+                <p>
+                    
+                </p>
+                <span class="position">Wakil Ketua Kelas 2</span>
+            </div>
+            <div class="student-card items">
+                <h3 class="items">Felix Januar</h3>
+                <p>
+                    
+                </p>
+                <span class="position">PJ BK</span>
+            </div>
+            <div class="student-card items">
+                <h3 class="items">Fildzah Najla Liyana</h3>
+                <p>
+                    
+                </p>
+                <span class="position">Sekretaris 2</span>
+            </div>
+            <div class="student-card items">
+                <h3 class="items">Humaira Zikhiriani Wuryandari</h3>
+                <p>
+                    
+                </p>
+                <span class="position">NPC</span>
+            </div>
+            <div class="student-card items">
+                <h3 class="items">Ichsan Nurdin Al Furqon</h3>
+                <p>
+                    
+                </p>
+                <span class="position">PJ PJOK</span>
+            </div>
+            <div class="student-card items">
+                <h3 class="items">Jasmine Alifa Mustakim</h3>
+                <p>
+                    
+                </p>
+                <span class="position">PJ HP 1</span>
+            </div>
+            <div class="student-card items">
+                <h3 class="items">Kaka Nabihan Hakeem Simamora</h3>
+                <p>
+                    
+                </p>
+                <span class="position">PJ Sejarah</span>
+            </div>
+            <div class="student-card items">
+                <h3 class="items">Kaysa Husna Nurramadhani</h3>
+                <p>
+                    
+                </p>
+                <span class="position">PJ Informatika</span>
+            </div>
+            <div class="student-card items">
+                <h3 class="items">Moza Maqueena Moraza</h3>
+                <p>
+                    
+                </p>
+                <span class="position">PJ PKN</span>
+            </div>
+            <div class="student-card items">
+                <h3 class="items">Muhammad Akhtar Shariq</h3>
+                <p>
+                    
+                </p>
+                <span class="position">PJ Geografi</span>
+            </div>
+            <div class="student-card items">
+                <h3 class="items">Muhammad Fadly Shafarudin</h3>
+                <p>
+                    
+                </p>
+                <span class="position">Keamanan 1</span>
+            </div>
+            <div class="student-card items">
+                <h3 class="items">Muhammad Ridho</h3>
+                <p>
+                    
+                </p>
+                <span class="position">PJ Kebersihan, Coding</span>
+            </div>
+            <div class="student-card items">
+                <h3 class="items">Nadia Syifa</h3>
+                <p>
+                    
+                </p>
+                <span class="position">Bendahara 1</span>
+            </div>
+            <div class="student-card items">
+                <h3 class="items">Nadira Kafaiesha Dipuro</h3>
+                <p>
+                    
+                </p>
+                <span class="position">PJ Sosiologi</span>
+            </div>
+            <div class="student-card items">
+                <h3 class="items">Nailah Aurelia Rochmani</h3>
+                <p>
+                    
+                </p>
+                <span class="position">PJ Fisika</span>
+            </div>
+            <div class="student-card items">
+                <h3 class="items">RAFA ALI</h3>
+                <p>
+                    
+                </p>
+                <span class="position">PJ Agama Islam</span>
+            </div>
+            <div class="student-card items">
+                <h3 class="items">Rafi Hilal SyawalL</h3>
+                <p>
+                    
+                </p>
+                <span class="position">PJ MTK</span>
+            </div>
+            <div class="student-card items">
+                <h3 class="items">Rayhan Amru Harrizon</h3>
+                <p>
+                    
+                </p>
+                <span class="position">PJ Kebersihan 2</span>
+            </div>
+            <div class="student-card items">
+                <h3 class="items">Sammara Rainnata</h3>
+                <p>
+                    
+                </p>
+                <span class="position">PJ Ekonomi</span>
+            </div>
+            <div class="student-card items">
+                <h3 class="items">Syeikha Maulida Fahrani</h3>
+                <p>
+                    
+                </p>
+                <span class="position">Sekretaris 1</span>
+            </div>
+            <div class="student-card items">
+                <h3 class="items">Vadra Rizca Yuanwidhi</h3>
+                <p>
+                    
+                </p>
+                <span class="position">NPC</span>
+            </div>
+            <div class="student-card items">
+                <h3 class="items">Wahyu Akbar Fitrianto</h3>
+                <p>
+                    
+                </p>
+                <span class="position">NPC</span>
+            </div>
+            <div class="student-card items">
+                <h3 class="items">Zahra Aulia Putri</h3>
+                <p>
+                    
+                </p>
+                <span class="position">PJ Bahasa Indonesia</span>
+            </div>
+            <div class="student-card items">
+                <h3 class="items">Zaskia Wijaya</h3>
+                <p>
+                    
+                </p>
+                <span class="position">PJ Bahasa Inggris</span>
+            </div>
+            
+        </div>
+
+    </section>
+
+    <section id="structure">
+        <h2>Struktur Kelas</h2>
+        <div class="structure-list">
+            <div class="structure-item">
+                <h4>Wali Kelas</h4>
+                <p>
+                    Hasanuddin, S.Ag.
+                </p>
+            </div>
+            <div class="structure-item">
+                <h4>Ketua Kelas</h4>
+                <p>
+                    Danendra Syafif Hendiar
+                </p>
+            </div>
+            <div class="structure-item">
+                <h4>Wakil Ketua Kelas 1</h4>
+                <p>
+                    Febrian Hermansyah 
+                </p>
+            </div>
+            <div class="structure-item">
+                <h4>Wakil Ketua Kelas 2</h4>
+                <p>
+                    Falah Dzarizqi Shidqi
+                </p>
+            </div>
+            <div class="structure-item">
+                <h4>Sekretaris 1</h4>
+                <p>
+                    Syeikha Maulida Fahrani
+                </p>
+            </div>
+            <div class="structure-item">
+                <h4>Sekretaris 2</h4>
+                <p>
+                    Fildzah Najla Liyana
+                </p>
+            </div>
+            <div class="structure-item">
+                <h4>Bendahara 1</h4>
+                <p>
+                    Nadia Syifa
+                </p>
+            </div>
+            <div class="structure-item">
+                <h4>Bendahara 2</h4>
+                <p>
+                    Chrifanni Hukubun
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="album">
+        <h2>Album Kelas</h2>
+        <div class="album-grid">
+            <h4>Anggota Siswa</h2>
+            <div class="album-item">
+                <div class="album-img">
+                    <img src="https://c.top4top.io/p_3562cu3cd0.jpg" alt="Foto bersama 1"width="500px" height="500px" />
+                </div>
+                <div class="album-content">
+                    
+                </div>
+            </div>
+            <h4>Anggota Siswi</h2>
+            <div class="album-item">
+                <div id="a2">
+                    <img src="https://h.top4top.io/p_3562592pn0.jpg" alt="Foto bersama 2"width="300px" height="300px"  />
+                </div>
+                <div class="album-content">
+                    
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonials">
+        <h2>Tanggapan</h2>
+        <div class="testimonials">
+            <div class="testimonial">
+                <p>
+                    "Website ini sangat membantu saya dalam memahami materi, tampilannya juga menarik."
+                </p>
+                <div class="author">
+                    - Wahyu
+                </div>
+            </div>
+            <div class="testimonial">
+                <p>
+                    "Menurut saya, websitenya mudah digunakan dan informasinya jelas."
+                </p>
+                <div class="author">
+                    - Ichsan
+                </div>
+            </div>
+            <div class="testimonial">
+                <p>
+                    "Saya jadi lebih semangat belajar karena penjelasan di website ini singkat dan padat."
+                </p>
+                <div class="author">
+                    - Akhtar
+                </div>
+            </div>
+            <div class="testimonial">
+                <p>
+                    "Websitenya keren sekali, fiturnya bermanfaat dan memudahkan kami dalam belajar."
+                </p>
+                <div class="author">
+                    - Nadia
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<footer>
+    <div class="footer-content">
+        <div class="footer-section">
+            <h3>Kontak</h3>
+            <p>
+                📧 Email: ridzystore43@gmail.com
+            </p>
+            <p>
+                📱 WhatsApp: 081916923932
+            </p>
+            
+        </div>
+        
+        <div class="footer-section">
+            <h3>Developer</h3>
+            <p>
+                Website ini dibuat oleh: Muhammad Ridho
+            </p>
+            
+            <p>
+                Tanggal Pembuatan: 02 Oktober 2025
+            </p>
+            <p>
+                Version: 1.0
+            </p>
+        </div>
+        
+    </div>
+    <div class="footer-bottom">
+        <p>
+            &copy; 2025 Kelas X.C. All Rights Reserved. Made with ❤️ by Class X.C
+        </p>
+    </div>
+</footer>
+<script type="text/javascript" charset="utf-8">
+    document.getElementById("semuaAnggota").style.display = "none";
+    let listType = 0;
+    function showList() {
+        listType++;
+        if (listType > 1) {
+            listType = 0;
+        }
+        if (listType == 0) {
+            document.getElementById("semuaAnggota").style.display = "none";
+            document.getElementById("lihatSemuaAnggota").innerHTML = "Tampilkan Anggota";
+        } else if (listType == 1) {
+            document.getElementById("semuaAnggota").style.display = "";
+            document.getElementById("lihatSemuaAnggota").innerHTML = "Sembunyikan Anggota";
+        }
+    }
+    // Search Logic
+    const search = document.getElementById("caristudent");
+    const items = document.querySelectorAll(".items");
+    search.addEventListener('keyup', () => {
+        const filter = search.value.toLowerCase();
+        items.forEach(item => {
+            const text = item.textContent.toLowerCase();
+            if (text.includes(filter)) {
+                item.style.display = "";
+            } else {
+                item.style.display = "none";
+            }
+        })
+    })
+</script>
+</body>
+</html>
